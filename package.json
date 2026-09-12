@@ -1,5 +1,5 @@
 {
-  "name": "03-direct-gamepad",
+  "name": "direct-gamepad",
   "version": "0.1.0",
   "private": true,
   "type": "module",

@@ -1,4 +1,4 @@
-# AGENTS.md — 03-direct-gamepad
+# AGENTS.md — direct-gamepad
 
 このディレクトリは独立プロジェクト。隣の案を同時改造しない。回答と記録は日本語。
 

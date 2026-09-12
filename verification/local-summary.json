@@ -1,0 +1,44 @@
+{
+  "date": "2026-09-12",
+  "environment": {
+    "os": "macOS 26.6.2",
+    "architecture": "arm64",
+    "node": "v26.0.0",
+    "python": "3.14.5",
+    "clang": "Apple clang 21.0.0"
+  },
+  "project": "direct-gamepad",
+  "checks": [
+    {
+      "layer": "node",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/gates.test.mjs",
+        "tests/http.test.mjs",
+        "tests/input.test.mjs",
+        "tests/integration.test.mjs"
+      ],
+      "exit_code": 0,
+      "tests": 12,
+      "log": "local-baseline-node.txt"
+    },
+    {
+      "layer": "python",
+      "command": [
+        "python3",
+        "tests/frame_test.py"
+      ],
+      "exit_code": 0,
+      "tests": 3,
+      "log": "local-baseline-python.txt"
+    }
+  ],
+  "browser_e2e": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "actual_llm": "NOT_APPLICABLE",
+  "browser_cli_help": "PASS",
+  "wiiu_target_build": "NOT_APPLICABLE",
+  "notes": "libdrcアダプターは未実装。Linuxと対応無線機器・TSF・ペアリングの条件確認が必要。現在のMacで直接接続が成立するとは判定していない。"
+}

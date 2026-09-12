@@ -1,0 +1,10 @@
+{
+  "archive": "03-direct-gamepad.zip",
+  "archive_sha256": "740a32059a89fe8975a0cda87e8457bf521ca4307e79543d57434d3ecac53709",
+  "original_root": "03-direct-gamepad",
+  "directory": "direct-gamepad",
+  "import_date": "2026-09-12",
+  "original_import_commit": "791261db0d1e7f383ff964dc148d7f5e71bf18d5",
+  "original_file_count": 35,
+  "original_file_bytes_verified": true
+}
