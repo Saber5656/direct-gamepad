@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createServer} from '../src/server.mjs';
+const token='integration-test-secret-123456789';
+async function boot(t){const s=await createServer({token});await new Promise(r=>s.listen(0,'127.0.0.1',r));t.after(()=>{s.closeAllConnections();s.close();});const base=`http://127.0.0.1:${s.address().port}`;return async(path,data,credential=token)=>{const r=await fetch(base+path,{method:data===undefined?'GET':'POST',headers:{Authorization:`Bearer ${credential}`,...(data===undefined?{}:{'Content-Type':'application/json'})},body:data===undefined?undefined:JSON.stringify(data)});return{status:r.status,contentType:r.headers.get('content-type'),bytes:Buffer.from(await r.arrayBuffer())};};}
+const decode=r=>JSON.parse(r.bytes.toString('utf8'));
+
+test('integration: inputと無線未実装の境界',async t=>{const call=await boot(t);const r=decode(await call('/api/input',{seq:0,buttons:['A'],axes:[0,0,0,0],touch:{down:true,x:.3,y:.4}}));assert.equal(r.hardwareVerified,false);assert.deepEqual(r.input.buttons,['A']);assert.equal((await call('/api/start-hardware',{})).status,501);assert.equal((await call('/api/release',{})).status,200);assert.equal(decode(await call('/api/input')).input.touch.down,false);});

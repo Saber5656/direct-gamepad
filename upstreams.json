@@ -1,0 +1,26 @@
+{
+  "reviewedDate": "2026-09-12",
+  "repositoriesOrDocs": [
+    {
+      "name": "libdrc",
+      "url": "https://github.com/opencma/libdrc",
+      "commit": null,
+      "vendored": false,
+      "buildVerified": false
+    },
+    {
+      "name": "libdrc usage",
+      "url": "https://garyodernichts.github.io/libdrc/docs/usage.html",
+      "commit": null,
+      "vendored": false,
+      "buildVerified": false
+    },
+    {
+      "name": "pc2drc",
+      "url": "https://github.com/thefloppydriver/pc2drc",
+      "commit": null,
+      "vendored": false,
+      "buildVerified": false
+    }
+  ]
+}

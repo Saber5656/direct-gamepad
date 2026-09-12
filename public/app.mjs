@@ -1,0 +1,8 @@
+import {$,api,connect,safe,poll,coordinates,error} from './common.mjs';let seq=Date.now(),ready=false,busy=false,stop;let value={buttons:[],axes:[0,0,0,0],touch:{down:false,x:0,y:0}};
+const c=$('pad'),g=c.getContext('2d');function draw(r){$('state').textContent=JSON.stringify(r,null,2);g.fillStyle='#102134';g.fillRect(0,0,854,480);g.fillStyle='#bcdbc7';g.font='30px system-ui';g.fillText('DIRECT GAMEPAD / TEST SOURCE',40,60);g.fillText('SIMULATION — NO RADIO',40,110);const t=r.input.touch;g.fillStyle=t.down?'#f7c278':'#93beee';g.fillRect(t.x*810,t.y*440,44,40);g.fillText(r.input.buttons.join(' ')||'No buttons',40,420);}
+async function send(){if(!ready||busy)return;busy=true;try{draw(await api('/api/input',{seq:seq++,...value}));}finally{busy=false;}}
+connect(async()=>{ready=true;draw(await api('/api/input'));stop?.();stop=poll(send,100);});
+c.onpointerdown=safe(e=>{c.setPointerCapture(e.pointerId);value.touch={down:true,...coordinates(e,c)};return send();});c.onpointermove=e=>{if(value.touch.down)value.touch={down:true,...coordinates(e,c)};};
+function release(){value={buttons:[],axes:[0,0,0,0],touch:{down:false,x:0,y:0}};if(ready)send().catch(error);}
+c.onpointerup=release;c.onpointercancel=release;$('a').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);value.buttons=['A'];send().catch(error);};$('a').onpointerup=release;$('a').onpointercancel=release;$('release').onclick=release;window.addEventListener('blur',release);
+$('check').onclick=safe(async()=>{const v=Object.fromEntries(['linux','wifi','tsf','paired'].map(k=>[k,$(k).value==='yes']));$('gates').textContent=JSON.stringify(await api('/api/gates',v),null,2);});

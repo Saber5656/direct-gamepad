@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: gates: 全てyesでも無線接続済みにしない
+ok 1 - gates: 全てyesでも無線接続済みにしない
+  ---
+  duration_ms: 0.805747
+  type: 'test'
+  ...
+# Subtest: gates: unknownは不足
+ok 2 - gates: unknownは不足
+  ---
+  duration_ms: 0.131198
+  type: 'test'
+  ...
+# Subtest: HTTP: APIはBearer認証必須
+ok 3 - HTTP: APIはBearer認証必須
+  ---
+  duration_ms: 27.959567
+  type: 'test'
+  ...
+# Subtest: HTTP: 異なるOriginは拒否
+ok 4 - HTTP: 異なるOriginは拒否
+  ---
+  duration_ms: 6.327278
+  type: 'test'
+  ...
+# Subtest: HTTP: JSON型、サイズ、MIMEを検証
+ok 5 - HTTP: JSON型、サイズ、MIMEを検証
+  ---
+  duration_ms: 14.141834
+  type: 'test'
+  ...
+# Subtest: HTTP: 静的UIとCSP、未定義API
+ok 6 - HTTP: 静的UIとCSP、未定義API
+  ---
+  duration_ms: 5.343352
+  type: 'test'
+  ...
+# Subtest: input: 正規化と境界
+ok 7 - input: 正規化と境界
+  ---
+  duration_ms: 1.161946
+  type: 'test'
+  ...
+# Subtest: input: NaN・範囲外・偽ボタンを拒否
+ok 8 - input: NaN・範囲外・偽ボタンを拒否
+  ---
+  duration_ms: 0.28439
+  type: 'test'
+  ...
+# Subtest: input: sequence重複と順序逆転を拒否
+ok 9 - input: sequence重複と順序逆転を拒否
+  ---
+  duration_ms: 0.359133
+  type: 'test'
+  ...
+# Subtest: input: タイムアウト時にボタンとタッチを必ず解放
+ok 10 - input: タイムアウト時にボタンとタッチを必ず解放
+  ---
+  duration_ms: 0.206492
+  type: 'test'
+  ...
+# Subtest: input: reset後はsequenceを再開できる
+ok 11 - input: reset後はsequenceを再開できる
+  ---
+  duration_ms: 0.162526
+  type: 'test'
+  ...
+# Subtest: integration: inputと無線未実装の境界
+ok 12 - integration: inputと無線未実装の境界
+  ---
+  duration_ms: 33.279763
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 203.625129
