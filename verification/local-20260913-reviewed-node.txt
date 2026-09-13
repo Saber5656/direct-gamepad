@@ -1,0 +1,24 @@
+
+> direct-gamepad@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ gates: 全てyesでも無線接続済みにしない (1.285458ms)
+✔ gates: unknownは不足 (0.141875ms)
+✔ HTTP: APIはBearer認証必須 (44.968833ms)
+✔ HTTP: 異なるOriginは拒否 (9.807917ms)
+✔ HTTP: JSON型、サイズ、MIMEを検証 (12.172042ms)
+✔ HTTP: 静的UIとCSP、未定義API (33.901042ms)
+✔ input: 正規化と境界 (2.517542ms)
+✔ input: NaN・範囲外・偽ボタンを拒否 (0.46075ms)
+✔ input: sequence重複と順序逆転を拒否 (0.207458ms)
+✔ input: タイムアウト時にボタンとタッチを必ず解放 (0.320875ms)
+✔ input: reset後はsequenceを再開できる (0.218833ms)
+✔ integration: inputと無線未実装の境界 (117.846709ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 555.022292

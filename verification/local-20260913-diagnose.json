@@ -1,0 +1,13 @@
+{
+  "hostOS": "Darwin",
+  "kernel": "25.6.0",
+  "interfaces": [],
+  "tools": {
+    "iw": false,
+    "ffmpeg": true,
+    "pkg-config": true
+  },
+  "compatibility": "UNVERIFIED",
+  "radioActionsPerformed": false,
+  "note": "Interface presence does not prove AP, TSF export, firmware, pairing or compatibility."
+}

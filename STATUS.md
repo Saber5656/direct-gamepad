@@ -39,3 +39,12 @@ Codexは出荷時ログを残したまま、ローカルの実行結果を`LOCAL
 ## ローカル確認の追記（2026-09-12）
 
 番号を外した独立リポジトリへ取り込み、既存のローカルテストを実行して合格。出荷時記録は維持した。詳細は[LOCAL_RESULTS.md](LOCAL_RESULTS.md)と[機械可読な結果](verification/local-summary.json)。ブラウザE2E・実機はNOT_RUN。
+
+## ローカル確認の追記（2026-09-13）
+
+libdrc/pc2drcの一次資料（README、GitHub API）を再取得しSOURCES.mdの記述と一致を確認。ホスト診断はmacOSでLinux用sysfsが存在せず列挙結果0件、`iw`未導入でUNVERIFIED（無線機器が物理的に0台という意味ではない）。libdrcが要求するLinux＋TSFパッチ＋既存ペアリングの前提を本ホストは満たさず、コード変更なし（node 12件・python 3件PASS、退行なし）。詳細と再開条件は[LOCAL_RESULTS.md](LOCAL_RESULTS.md)。
+
+
+## 今回の最終到達点（2026-09-13）
+
+Node 12件PASS, Python 3件PASS。今回はPCの自動検証・資料照合まで。Wii U/GamePad/XD-Y4800を使った実機動作はNOT_RUN。詳細と最終ログはLOCAL_RESULTS.md。
